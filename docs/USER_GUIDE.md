@@ -29,6 +29,7 @@ Always connect to the display's **IN** end (pins marked **DIN**).
 | CLK | GPIO12 | D18 |
 | LDR (optional) | GPIO1 | GPIO34 |
 | Stopwatch button (optional, to GND) | GPIO4 | GPIO13 |
+| Speaker amp BCLK / LRC / DIN / SD (optional, MAX98357A) | GPIO5 / 6 / 7 / 15 | GPIO26 / 25 / 22 / 21 |
 
 > ESP32 DevKit: never use the pins labelled **CLK, SD0-SD3, CMD** (flash pins). The board will not start.
 
@@ -68,6 +69,9 @@ The app shows all of this with pictures: **Setup guide** (first screen → *New 
 | **Message** | Your own scrolling text (up to 64 characters), how often it repeats, show now |
 | **Special days** | Birthdays / anniversaries: text and animation, shown every 15 minutes on that day |
 | **Stopwatch** | Start / pause / resume / reset, back to the clock; optional button on the clock |
+| **Alarms** | Up to 6, on chosen days or once, each with its own sound; snooze length (firmware 0.4.0+) |
+| **Timer** | Countdown on the clock with a sound at the end (firmware 0.4.0+) |
+| **Sounds** | Volume, timer and stopwatch sounds, play any sound on the clock (firmware 0.4.0+, needs a speaker) |
 | **Updates** | Firmware version; update over WiFi from the internet, or **over Bluetooth** (no WiFi needed, ~30-60 s); automatic updates |
 | **Security** | App lock (PIN + fingerprint), web page password, forget all paired phones |
 | **System** | Firmware, mode, uptime; show IP, restart, factory reset |
@@ -80,6 +84,7 @@ The app shows all of this with pictures: **Setup guide** (first screen → *New 
 | BOOT, **double press** | Rotate the display 180° and back |
 | BOOT, hold 5 s | Forget WiFi, start setup |
 | BOOT, hold 10 s | Remove the web page password |
+| Stopwatch button or BOOT while ringing | Tap = snooze the alarm, hold = stop; either ends a finished timer |
 | Stopwatch button, tap | Start / pause (from the clock: open the stopwatch) |
 | Stopwatch button, hold | Reset; at 0: back to the clock |
 

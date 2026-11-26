@@ -22,6 +22,7 @@ a `Page` enum, switched inside an `AnimatedContent` in `MainActivity`.
 | `AboutInfo.kt` | About links from `about.json` (cached, with built-in defaults), developer photo cache |
 | `ui/Screens.kt` | Scan, Connecting, Dashboard, `SectionCard`, `InfoRow`, `Page` enum |
 | `ui/SettingsScreens.kt` | WiFi, Clock & time, Brightness, Display, Animations, Message, Special days, Updates (+ Bluetooth update), Security, System |
+| `ui/SoundScreens.kt` | Alarms, Timer, Sounds, the ringing card (shown only when `config` has `sounds`) |
 | `ui/StopwatchScreen.kt`, `ui/FlashScreen.kt`, `ui/GuideScreen.kt`, `ui/AboutScreens.kt`, `ui/LockScreens.kt` | Those screens |
 | `ui/Components.kt` | `SubPage` (scrolling, max 640 dp wide), rows, dialogs, option lists (animation names, digit styles, time zones) |
 | `ui/MatrixWidgets.kt` | `MatrixHero`, preview cards and grids, phone clock, `faceStyle(config)` |

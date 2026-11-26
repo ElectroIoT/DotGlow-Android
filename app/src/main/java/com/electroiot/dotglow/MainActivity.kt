@@ -23,7 +23,10 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.electroiot.dotglow.ble.ConnState
+import com.electroiot.dotglow.ui.AlarmsScreen
 import com.electroiot.dotglow.ui.AnimationsScreen
+import com.electroiot.dotglow.ui.SoundsScreen
+import com.electroiot.dotglow.ui.TimerScreen
 import com.electroiot.dotglow.ui.AboutAppScreen
 import com.electroiot.dotglow.ui.StopwatchScreen
 import com.electroiot.dotglow.ui.AboutDeveloperScreen
@@ -190,6 +193,9 @@ class MainActivity : FragmentActivity() {
                 Page.Updates.name -> UpdatesScreen(vm, snackbar, back)
                 Page.System.name -> SystemScreen(vm, snackbar, back)
                 Page.Stopwatch.name -> StopwatchScreen(vm, snackbar, onGuide = { page = Page.Guide }, onBack = back)
+                Page.Alarms.name -> AlarmsScreen(vm, snackbar, back)
+                Page.Timer.name -> TimerScreen(vm, snackbar, back)
+                Page.Sounds.name -> SoundsScreen(vm, snackbar, back)
                 Page.Security.name -> SecurityScreen(
                     vm, snackbar,
                     appLockOn = lockOn,
@@ -210,6 +216,10 @@ class MainActivity : FragmentActivity() {
                     flipH = config?.flag("flipH") ?: false,
                     flipV = config?.flag("flipV") ?: false,
                     reconnecting = reconnecting,
+                    hasSounds = config?.hasSounds ?: false,
+                    fmt24 = config?.flag("fmt24") ?: false,
+                    onAlarm = vm::alarm,
+                    onTimerStop = { vm.timer("stop") },
                     snackbar = snackbar,
                     onBrightness = vm::setBrightness,
                     onAnimation = vm::playAnimation,

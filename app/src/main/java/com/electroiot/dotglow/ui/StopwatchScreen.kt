@@ -92,6 +92,9 @@ fun StopwatchScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onGuide: ()
                 Text("Back to the clock")
             }
         }
+        cfg?.takeIf { it.hasSounds }?.let { c ->
+            SectionCard("Sound") { StopwatchSoundList(vm, c.swSounds, c.int("swSound")) }
+        }
         SectionCard("How it looks on the clock") { StopwatchLooks() }
         SectionCard("Button on the clock (optional)") {
             Text("Wire a push button to the clock and use the stopwatch without the phone: tap = start / pause, " +

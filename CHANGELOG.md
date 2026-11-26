@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 (versionCode 7), not released yet
+
+### Added
+- For clocks with firmware 0.4.0+ and a speaker: **Alarms** (6, weekdays or once, own sound, snooze, stop),
+  **Timer** (countdown with a live preview and its own sound) and **Sounds** (volume, timer sound, stopwatch sounds,
+  play any sound on the clock). A ringing alarm or finished timer shows on the home screen.
+- Stopwatch page: choose the start / pause / reset sound.
+- The demo clock has alarms, the timer and the sound lists.
+
 ## 1.0.3 (versionCode 6), 2026-10-18
 
 ### Changed

@@ -23,6 +23,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.HourglassBottom
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothDisabled
 import androidx.compose.material.icons.filled.Lock
@@ -302,7 +305,7 @@ fun ConnectingScreen(state: ConnState?, onRetry: () -> Unit, onCancel: () -> Uni
 // =================================================================================
 
 /** Pages reachable from the home screen. */
-enum class Page { Home, Wifi, Clock, Brightness, Display, Animations, Message, SpecialDays, Updates, Security, System, Guide, Flash, AboutApp, AboutDev, Stopwatch }
+enum class Page { Home, Wifi, Clock, Brightness, Display, Animations, Message, SpecialDays, Updates, Security, System, Guide, Flash, AboutApp, AboutDev, Stopwatch, Alarms, Timer, Sounds }
 
 private val effects = listOf(1 to "Sparkle", 2 to "Wipe", 3 to "Rain", 4 to "Boxes", 5 to "Pac-Man")
 
@@ -318,6 +321,10 @@ fun DashboardScreen(
     flipH: Boolean,
     flipV: Boolean,
     reconnecting: Boolean,
+    hasSounds: Boolean,
+    fmt24: Boolean,
+    onAlarm: (String) -> Unit,
+    onTimerStop: () -> Unit,
     snackbar: SnackbarHostState,
     onBrightness: (Int, Boolean) -> Unit,
     onAnimation: (Int) -> Unit,
@@ -370,6 +377,7 @@ fun DashboardScreen(
                 },
             )
 
+            status?.let { RingingCard(it, fmt24, onAlarm, onTimerStop) }
             if (status?.mode == "setup") {
                 SectionCard("WiFi") {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -435,6 +443,15 @@ fun DashboardScreen(
                 RowDivider()
                 NavRow(Icons.Default.Timer, "Stopwatch", if (status?.stopwatch?.on == true) "Running on the clock" else "Start, pause, reset") { onOpen(Page.Stopwatch) }
                 RowDivider()
+                if (hasSounds) {   // firmware 0.4.0 and newer
+                    NavRow(Icons.Default.Alarm, "Alarms", "Wake-up times, days, snooze") { onOpen(Page.Alarms) }
+                    RowDivider()
+                    NavRow(Icons.Default.HourglassBottom, "Timer",
+                        if (status?.countdown?.running == true) "Counting down on the clock" else "Countdown with a sound") { onOpen(Page.Timer) }
+                    RowDivider()
+                    NavRow(Icons.AutoMirrored.Filled.VolumeUp, "Sounds", "Volume, timer and stopwatch sounds") { onOpen(Page.Sounds) }
+                    RowDivider()
+                }
                 NavRow(Icons.Default.SystemUpdate, "Updates", status?.let { "v${it.version}" + if (it.newer) " · update available" else "" } ?: "") { onOpen(Page.Updates) }
                 RowDivider()
                 NavRow(Icons.Default.Security, "Security", "App lock, web password, paired phones") { onOpen(Page.Security) }

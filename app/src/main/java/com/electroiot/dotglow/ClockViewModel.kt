@@ -61,12 +61,30 @@ data class ClockStatus(
     val light: Int,           // light sensor 0..100, -1 = off
     val brightnessNow: Int,
     val stopwatch: Stopwatch = Stopwatch(),
+    val countdown: Countdown = Countdown(),
+    val alarm: AlarmState = AlarmState(),
 )
 
 /** The clock's stopwatch; [ms] as reported at [at] (phone SystemClock.elapsedRealtime). */
 data class Stopwatch(val on: Boolean = false, val running: Boolean = false, val ms: Long = 0, val at: Long = 0) {
     fun now(): Long = ms + if (running) android.os.SystemClock.elapsedRealtime() - at else 0
 }
+
+/** The clock's countdown timer; [ms] left as reported at [at] (phone SystemClock.elapsedRealtime). */
+data class Countdown(
+    val on: Boolean = false, val running: Boolean = false, val ringing: Boolean = false,
+    val ms: Long = 300_000, val totalSeconds: Long = 300, val at: Long = 0,
+) {
+    fun now(): Long = (if (running) ms - (android.os.SystemClock.elapsedRealtime() - at) else ms).coerceAtLeast(0)
+}
+
+/** What the alarm clock is doing: [index] is the ringing or snoozed alarm, -1 = none. */
+data class AlarmState(
+    val ringing: Boolean = false, val index: Int = -1, val hour: Int = 0, val minute: Int = 0, val snoozeSeconds: Int = 0,
+)
+
+/** One alarm; [days] bit 0 = Monday ... bit 6 = Sunday, 0 = once. [index] -1 = not saved yet. */
+data class Alarm(val index: Int, val hour: Int, val minute: Int, val days: Int, val sound: Int, val on: Boolean)
 
 /** All settings, from the "config" request; keys match the clock's `set` keys. */
 data class ClockConfig(private val o: JsonObject) {
@@ -79,6 +97,19 @@ data class ClockConfig(private val o: JsonObject) {
             fun i(k: String) = (j[k] as? JsonPrimitive)?.intOrNull ?: 0
             SpecialDay(i("i"), i("m"), i("d"), i("a"), (j["t"] as? JsonPrimitive)?.content ?: "")
         }?.sortedWith(compareBy({ it.month }, { it.day })) ?: emptyList()
+
+    private fun names(key: String) = (o[key] as? JsonArray)?.map { (it as? JsonPrimitive)?.content ?: "" } ?: emptyList()
+
+    /** Alarm and timer sound names; empty = firmware without a speaker (older than 0.4.0). */
+    val sounds: List<String> get() = names("sounds")
+    val swSounds: List<String> get() = names("swSounds")
+    val hasSounds: Boolean get() = sounds.isNotEmpty()
+    val alarms: List<Alarm>
+        get() = (o["alarms"] as? JsonArray)?.map { e ->
+            val j = e.jsonObject
+            fun i(k: String) = (j[k] as? JsonPrimitive)?.intOrNull ?: 0
+            Alarm(i("i"), i("h"), i("m"), i("d"), i("s"), i("on") == 1)
+        }?.sortedWith(compareBy({ it.hour }, { it.minute })) ?: emptyList()
 
     /** A copy with one setting changed (shown at once, before the clock confirms). */
     fun with(key: String, value: Any): ClockConfig {
@@ -462,6 +493,56 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ---- alarms, timer, sounds ----------------------------------------------------------------
+
+    fun saveAlarm(a: Alarm) {
+        viewModelScope.launch {
+            val args = mutableMapOf<String, Any?>("h" to a.hour, "m" to a.minute, "d" to a.days, "s" to a.sound,
+                "on" to if (a.on) 1 else 0)
+            if (a.index >= 0) args["i"] = a.index
+            if (run("alarm/set", args) != null) loadConfig()
+        }
+    }
+
+    fun deleteAlarm(index: Int) {
+        viewModelScope.launch { if (run("alarm/del", mapOf("i" to index), "Deleted") != null) loadConfig() }
+    }
+
+    /** snooze or stop */
+    fun alarm(action: String) {
+        viewModelScope.launch {
+            val r = run("alarm", mapOf("a" to action)) ?: return@launch
+            val state = (r.body as? JsonObject)?.let(::parseAlarm) ?: return@launch
+            _status.value = _status.value?.copy(alarm = state)
+            loadConfig()   // a one-time alarm switches itself off
+        }
+    }
+
+    /** set, start, pause, reset, exit, stop; [seconds] sets a new length first. */
+    fun timer(action: String, seconds: Int? = null) {
+        viewModelScope.launch {
+            val args = mutableMapOf<String, Any?>("a" to action)
+            if (seconds != null) args["s"] = seconds
+            val r = run("timer", args) ?: return@launch
+            val t = (r.body as? JsonObject)?.let(::parseCountdown) ?: return@launch
+            _status.value = _status.value?.copy(countdown = t)
+        }
+    }
+
+    fun previewSound(sound: Int) = command("sound", mapOf("a" to "play", "n" to sound))
+    fun previewStopwatchSound(style: Int) = command("sound", mapOf("a" to "play", "sw" to style))
+
+    private fun parseCountdown(o: JsonObject): Countdown {
+        fun b(k: String) = (o[k] as? JsonPrimitive)?.booleanOrNull ?: false
+        fun l(k: String) = (o[k] as? JsonPrimitive)?.content?.toLongOrNull() ?: 0
+        return Countdown(b("on"), b("run"), b("ring"), l("ms"), l("total"), android.os.SystemClock.elapsedRealtime())
+    }
+
+    private fun parseAlarm(o: JsonObject): AlarmState {
+        fun i(k: String) = (o[k] as? JsonPrimitive)?.intOrNull ?: 0
+        return AlarmState((o["ring"] as? JsonPrimitive)?.booleanOrNull ?: false, i("i"), i("h"), i("m"), i("snooze"))
+    }
+
     private fun parseStopwatch(o: JsonObject) = Stopwatch(
         on = (o["on"] as? JsonPrimitive)?.booleanOrNull ?: false,
         running = (o["run"] as? JsonPrimitive)?.booleanOrNull ?: false,
@@ -481,6 +562,8 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
             latest = s("latest"), newer = b("newer"), otaMessage = s("otaMsg"), otaBusy = b("otaBusy"),
             light = (o["light"] as? JsonPrimitive)?.intOrNull ?: -1, brightnessNow = i("brNow"),
             stopwatch = (o["sw"] as? JsonObject)?.let(::parseStopwatch) ?: Stopwatch(),
+            countdown = (o["tmr"] as? JsonObject)?.let(::parseCountdown) ?: Countdown(),
+            alarm = (o["alarm"] as? JsonObject)?.let(::parseAlarm) ?: AlarmState(),
         )
     }
 }

@@ -356,6 +356,47 @@ class StopwatchScene(private val ms: () -> Long, private val running: () -> Bool
     }
 }
 
+/** The clock's countdown: time left rounded up, a bottom row that shrinks; bells at the end. */
+class CountdownScene(
+    private val ms: () -> Long, private val totalMs: () -> Long,
+    private val running: () -> Boolean, private val ringing: () -> Boolean,
+) : Scene {
+    override val durationMs = Long.MAX_VALUE
+    override fun draw(f: Frame, tMs: Long) {
+        if (ringing()) {
+            if (tMs % 1600 >= 900) drawBells(f, tMs) else if (tMs % 300 < 200) drawDuration(f, 0)
+            for (x in 0 until f.width) f[x, 7] = (x + tMs / 90) % 4 < 2
+            return
+        }
+        val total = totalMs().coerceAtLeast(1)
+        val left = ms().coerceIn(0, total)
+        if (running() || left == total || System.currentTimeMillis() % 1000 < 650) drawDuration(f, (left + 999) / 1000)
+        val len = ((left * f.width + total - 1) / total).toInt()
+        for (x in 0 until len) f[x, 7] = true
+    }
+
+    private fun drawDuration(f: Frame, s: Long) {
+        val h = (s / 3600).coerceAtMost(99).toInt(); val m = (s / 60 % 60).toInt(); val sec = (s % 60).toInt()
+        val wide = f.width >= 47
+        val d = when {
+            wide -> intArrayOf(h / 10, h % 10, m / 10, m % 10, sec / 10, sec % 10)
+            s < 3600 -> intArrayOf(m / 10, m % 10, sec / 10, sec % 10)
+            else -> intArrayOf(h / 10, h % 10, m / 10, m % 10)
+        }
+        val x0 = (f.width - if (wide) 45 else 28) / 2
+        d.forEachIndexed { i, v -> drawDigit(f, x0 + DIGIT_X[i], v) }
+        for (k in 0 until if (wide) 2 else 1) for (c in 0..1) for (y in intArrayOf(1, 2, 4, 5)) f[x0 + COLON_X[k] + c, y] = true
+    }
+
+    private fun drawBells(f: Frame, tMs: Long) {
+        val bell = intArrayOf(0x08, 0x1C, 0x3E, 0x3E, 0x3E, 0x7F, 0x08)
+        val swing = (tMs / 90 % 2).toInt()
+        intArrayOf(1, (f.width - 7) / 2, f.width - 9).forEachIndexed { i, x ->
+            for (r in 0..6) for (c in 0..6) if (bell[r] and (0x40 shr c) != 0) f[x + c + if (i == 1) 1 - swing else swing, r] = true
+        }
+    }
+}
+
 /** Stopwatch looks for the guide: 0 = running, 1 = paused at 01:23.4 (blinking), 2 = after an hour (sped up). */
 fun stopwatchDemo(kind: Int): Scene = object : Scene {
     private var t = 0L
