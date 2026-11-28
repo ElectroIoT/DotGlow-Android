@@ -69,7 +69,7 @@ The app shows all of this with pictures: **Setup guide** (first screen → *New 
 | **Message** | Your own scrolling text (up to 64 characters), how often it repeats, show now |
 | **Special days** | Birthdays / anniversaries: text and animation, shown every 15 minutes on that day |
 | **Stopwatch** | Start / pause / resume / reset, back to the clock; optional button on the clock |
-| **Alarms** | Up to 6, on chosen days or once, each with its own sound; snooze length (firmware 0.4.0+) |
+| **Alarms** | Up to 6, on chosen days or once, each with its own sound; snooze length (firmware 0.4.1+) |
 | **Timer** | Countdown on the clock with a sound at the end (firmware 0.4.0+) |
 | **Sounds** | Volume, timer and stopwatch sounds, play any sound on the clock (firmware 0.4.0+, needs a speaker) |
 | **Updates** | Firmware version; update over WiFi from the internet, or **over Bluetooth** (no WiFi needed, ~30-60 s); automatic updates |

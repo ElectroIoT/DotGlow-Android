@@ -38,7 +38,7 @@ Package `com.electroiot.dotglow` · app name "DotGlow: LED Matrix Clock".
 | 📶 **WiFi setup** | Scan and join networks through the clock, no hotspot juggling |
 | ⚙️ **Every setting** | Time format and zone, colon, seconds bar, date, brightness, night mode, light sensor, modules, mirror / flip, effects, messages, special days |
 | ⏱️ **Stopwatch** | Start / pause / reset on the clock, with a big readout in the app |
-| ⏰ **Alarms, timer, sounds** | Alarms with days and snooze, a countdown timer, 10 sounds on the clock's speaker (firmware 0.4.0+, app 1.1.0+) |
+| ⏰ **Alarms, timer, sounds** | Alarms with days and snooze, a countdown timer, 10 sounds on the clock's speaker (firmware 0.4.1+, app 1.1.0+) |
 | 🔄 **Rotate 180°** | Display mounted upside down? One tap on the dashboard |
 | ⬆️ **Updates** | Over Bluetooth (no WiFi needed, ~30 s), or ask the clock to update from GitHub |
 | 🔌 **Install firmware over USB** | Plug a new ESP32 / ESP32-S3 / ESP8266 (NodeMCU) into the phone: the app detects the chip and flashes the right firmware |

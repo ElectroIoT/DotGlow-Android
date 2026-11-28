@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (versionCode 7), not released yet
+## 1.1.0 (versionCode 7), 2026-11-28
 
 ### Fixed
 - Confirm buttons forgot what had been chosen: deleting a special day or an alarm did nothing, a new module count or
@@ -9,7 +9,7 @@
   (Firmware 0.4.0 loses long replies; the fix is firmware 0.4.1.)
 
 ### Added
-- For clocks with firmware 0.4.0+ and a speaker: **Alarms** (6, weekdays or once, own sound, snooze, stop),
+- For clocks with firmware 0.4.1+ and a speaker: **Alarms** (6, weekdays or once, own sound, snooze, stop),
   **Timer** (countdown with a live preview and its own sound) and **Sounds** (volume, timer sound, stopwatch sounds,
   play any sound on the clock). A ringing alarm or finished timer shows on the home screen.
 - Stopwatch page: choose the start / pause / reset sound.
