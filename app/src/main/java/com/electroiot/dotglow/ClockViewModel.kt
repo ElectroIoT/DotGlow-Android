@@ -281,9 +281,22 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
     private fun startPolling() {
         pollJob?.cancel()
         pollJob = viewModelScope.launch {
+            var retries = 0
             while (isActive) {
                 runCatching { request("status") }.getOrNull()?.let { r ->
                     if (r.ok) _status.value = parseStatus(r.body.jsonObject)
+                }
+                // the settings did not arrive: without them half the app is hidden, so ask a few more times
+                if (_config.value == null && retries < 3) {
+                    delay(2000)
+                    if (_config.value == null) {
+                        retries++
+                        runCatching { request("config", timeoutMs = 6_000) }.getOrNull()?.takeIf { it.ok }?.let { r ->
+                            _config.value = ClockConfig(r.body.jsonObject)
+                        }
+                        if (_config.value == null && retries == 3)
+                            message("Couldn't read the clock's settings. Update the clock's firmware (Updates).")
+                    }
                 }
                 delay(2000)
             }

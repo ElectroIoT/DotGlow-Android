@@ -339,7 +339,7 @@ fun UpdatesScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onBack: () ->
     val status by vm.status.collectAsStateWithLifecycle()
     var confirm by remember { mutableStateOf(false) }
     SubPage("Updates", snackbar, onBack) {
-        val c = cfg ?: return@SubPage
+        val c = cfg   // may be missing: updating must still work then
         val s = status
         SectionCard("Firmware") {
             InfoRow("Installed", s?.let { "v${it.version}" } ?: "-")
@@ -352,8 +352,10 @@ fun UpdatesScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onBack: () ->
             }
             if (s?.mode != "clock") Text("Updates need the clock to be on WiFi.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         }
-        SectionCard("Automatic") {
-            SwitchRow("Automatic updates", c.flag("autoUpdate"), "Installs new versions at night and after power-on") { vm.set("autoUpdate", it) }
+        if (c != null) {
+            SectionCard("Automatic") {
+                SwitchRow("Automatic updates", c.flag("autoUpdate"), "Installs new versions at night and after power-on") { vm.set("autoUpdate", it) }
+            }
         }
         BluetoothUpdateCard(vm, s?.version.orEmpty())
     }

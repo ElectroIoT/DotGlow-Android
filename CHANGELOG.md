@@ -2,6 +2,12 @@
 
 ## 1.1.0 (versionCode 7), not released yet
 
+### Fixed
+- Confirm buttons forgot what had been chosen: deleting a special day or an alarm did nothing, a new module count or
+  type was not applied, and "Factory reset" only restarted the clock.
+- When the clock's settings do not arrive, the app asks again and says so, and the Updates page still works.
+  (Firmware 0.4.0 loses long replies; the fix is firmware 0.4.1.)
+
 ### Added
 - For clocks with firmware 0.4.0+ and a speaker: **Alarms** (6, weekdays or once, own sound, snooze, stop),
   **Timer** (countdown with a live preview and its own sound) and **Sounds** (volume, timer sound, stopwatch sounds,

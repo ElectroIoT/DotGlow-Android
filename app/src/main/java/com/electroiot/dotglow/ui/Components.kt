@@ -156,7 +156,8 @@ fun Confirm(title: String, text: String?, confirm: String, onConfirm: () -> Unit
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(text) },
-        confirmButton = { TextButton(onClick = { onDismiss(); onConfirm() }) { Text(confirm) } },
+        // confirm first: callers keep what was chosen in the state that onDismiss clears
+        confirmButton = { TextButton(onClick = { onConfirm(); onDismiss() }) { Text(confirm) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
 }
