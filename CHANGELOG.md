@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (versionCode 8), 2026-12-09
+
+### Added
+- Stopwatch page: **Back to the clock**: choose when a stopped stopwatch goes back to the clock by itself (10 s,
+  30 s, 1 min, 5 min, 30 min, never). Needs firmware 0.4.2; hidden on older clocks.
+- A picture of the DotGlow V1 board on the Install firmware page and in the Setup guide.
+
 ## 1.1.0 (versionCode 7), 2026-11-28
 
 ### Fixed
