@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 100 900;
+             src: url(assets/fonts/noto-sans-devanagari-1.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #07080c; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #07080c; color: #fff;
+        font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+#bgdots { position: absolute; inset: 0; background: radial-gradient(rgba(255,59,59,.15) 2px, transparent 2.4px) 0 0/34px 34px; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.7) 100%); }
+.chip { position: absolute; left: 160px; top: 76px; background: #ff3b3b; color: #fff; font-weight: 900; font-size: 34px;
+        letter-spacing: .14em; padding: 10px 34px; border-radius: 999px; box-shadow: 0 8px 30px rgba(255,59,59,.55); }
+.chip.green { background: #1fae63; box-shadow: 0 8px 30px rgba(31,174,99,.5); }
+.dom { position: absolute; right: 120px; top: 90px; font-weight: 700; font-size: 28px; letter-spacing: .3em; color: rgba(255,255,255,.65); }
+.ttl { position: absolute; left: 160px; font-weight: 900; letter-spacing: -.02em; line-height: 1.02; text-shadow: 0 8px 40px rgba(0,0,0,.7); }
+.ttl .r { color: #ff4b4b; }
+.sub { position: absolute; left: 160px; font-weight: 600; color: #cfd3dc; }
+.hi { position: absolute; left: 160px; font-weight: 700; color: #ffe08a; }
+svg text { font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="end" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="bgdots"></div>
+      <div id="vig"></div>
+
+      <div class="chip" id="chip">NEXT VIDEO</div>
+      <div class="ttl" id="ttl" style="top:150px;font-size:112px">The <span class="r">fixed board</span><br>and the finished clock</div>
+      <div class="hi" id="hi" style="top:420px;font-size:56px">अगले वीडियो में: ठीक किया हुआ बोर्ड और केस</div>
+      <div class="sub" id="sub" style="top:540px;font-size:46px">Rev2 · case · app · the new order</div>
+      <div id="links" style="position:absolute;left:160px;top:700px;font-weight:700;font-size:40px;color:#fff;line-height:1.7">
+        <div>Subscribe, and the files are free on GitHub</div>
+        <div style="color:#ffe08a">github.com/ElectroIoT/DotGlow-ESP32</div>
+        <div style="color:#cfd3dc">mtpcode.com/apps/dotglow.html</div>
+      </div>
+
+      <div class="dom" id="dom">ELECTROIOT.IN</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bgdots", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+      tl.fromTo("#dom", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4);
+
+      tl.fromTo("#chip", { y: 30, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.3);
+      tl.fromTo("#ttl", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.fromTo("#hi", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.fromTo("#sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 1.2);
+      tl.fromTo("#links", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, 1.8);
+
+      window.__timelines["end"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

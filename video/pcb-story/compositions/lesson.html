@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 100 900;
+             src: url(assets/fonts/noto-sans-devanagari-1.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #07080c; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #07080c; color: #fff;
+        font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+#bgdots { position: absolute; inset: 0; background: radial-gradient(rgba(255,59,59,.15) 2px, transparent 2.4px) 0 0/34px 34px; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.7) 100%); }
+.chip { position: absolute; left: 160px; top: 76px; background: #ff3b3b; color: #fff; font-weight: 900; font-size: 34px;
+        letter-spacing: .14em; padding: 10px 34px; border-radius: 999px; box-shadow: 0 8px 30px rgba(255,59,59,.55); }
+.chip.green { background: #1fae63; box-shadow: 0 8px 30px rgba(31,174,99,.5); }
+.dom { position: absolute; right: 120px; top: 90px; font-weight: 700; font-size: 28px; letter-spacing: .3em; color: rgba(255,255,255,.65); }
+.ttl { position: absolute; left: 160px; font-weight: 900; letter-spacing: -.02em; line-height: 1.02; text-shadow: 0 8px 40px rgba(0,0,0,.7); }
+.ttl .r { color: #ff4b4b; }
+.sub { position: absolute; left: 160px; font-weight: 600; color: #cfd3dc; }
+.hi { position: absolute; left: 160px; font-weight: 700; color: #ffe08a; }
+svg text { font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+
+.num { width: 96px; height: 96px; border-radius: 50%; background: #1fae63; color: #fff; font-weight: 900; font-size: 56px;
+       display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(31,174,99,.5); flex: none; }
+.tx { font-weight: 800; font-size: 62px; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.7); }
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="lesson" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="bgdots"></div>
+      <div id="vig"></div>
+
+      <div class="chip green" id="chip">THE LESSON</div>
+      <div class="ttl" id="ttl" style="top:150px;font-size:112px">Print it <span class="r" style="color:#35d07f">1:1</span> on paper first</div>
+      <div class="hi" id="hi" style="top:300px;font-size:54px">ऑर्डर से पहले कागज़ पर 1:1 प्रिंट करके देखिए</div>
+      <div id="rows" style="position:absolute;left:160px;top:440px;width:1500px">
+        <div class="row" style="display:flex;align-items:center;gap:36px;margin-bottom:46px">
+          <div class="num">1</div><div class="tx">Measure the real parts with a caliper</div></div>
+        <div class="row" style="display:flex;align-items:center;gap:36px;margin-bottom:46px">
+          <div class="num">2</div><div class="tx">Print the board outline at full size</div></div>
+        <div class="row" style="display:flex;align-items:center;gap:36px">
+          <div class="num">3</div><div class="tx">Hold the real parts on the paper</div></div>
+      </div>
+
+      <div class="dom" id="dom">ELECTROIOT.IN</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bgdots", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+      tl.fromTo("#dom", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4);
+
+      tl.fromTo("#chip", { y: 30, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.3);
+      tl.fromTo("#ttl", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.fromTo("#hi", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.fromTo(".row", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "power3.out", stagger: 0.7 }, 1.5);
+      tl.fromTo(".num", { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)", stagger: 0.7 }, 1.5);
+
+      window.__timelines["lesson"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

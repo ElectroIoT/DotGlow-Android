@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+@font-face { font-family: "Noto Sans Devanagari"; font-style: normal; font-weight: 100 900;
+             src: url(assets/fonts/noto-sans-devanagari-1.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #07080c; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #07080c; color: #fff;
+        font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+#bgdots { position: absolute; inset: 0; background: radial-gradient(rgba(255,59,59,.15) 2px, transparent 2.4px) 0 0/34px 34px; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.7) 100%); }
+.chip { position: absolute; left: 160px; top: 76px; background: #ff3b3b; color: #fff; font-weight: 900; font-size: 34px;
+        letter-spacing: .14em; padding: 10px 34px; border-radius: 999px; box-shadow: 0 8px 30px rgba(255,59,59,.55); }
+.chip.green { background: #1fae63; box-shadow: 0 8px 30px rgba(31,174,99,.5); }
+.dom { position: absolute; right: 120px; top: 90px; font-weight: 700; font-size: 28px; letter-spacing: .3em; color: rgba(255,255,255,.65); }
+.ttl { position: absolute; left: 160px; font-weight: 900; letter-spacing: -.02em; line-height: 1.02; text-shadow: 0 8px 40px rgba(0,0,0,.7); }
+.ttl .r { color: #ff4b4b; }
+.sub { position: absolute; left: 160px; font-weight: 600; color: #cfd3dc; }
+.hi { position: absolute; left: 160px; font-weight: 700; color: #ffe08a; }
+svg text { font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif; }
+#draw { overflow: visible; }</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="mistake1" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="bgdots"></div>
+      <div id="vig"></div>
+
+      <div class="chip" id="chip">MISTAKE 1</div>
+      <div class="ttl" id="ttl" style="top:150px;font-size:104px">Holes too <span class="r">far apart</span></div>
+      <div class="hi" id="hi" style="top:292px;font-size:52px">गलती 1: माउंटिंग होल के बीच की दूरी ग़लत</div>
+      <svg id="draw" viewBox="0 -6 160 46" width="1800" height="518" style="position:absolute;left:60px;top:410px">
+        <rect id="board" x="8" y="0" width="128" height="31.1" rx="1.2" fill="#0d3b24" stroke="#2fbf71" stroke-width="0.4"/>
+        <g class="okh" style="transform-box:fill-box;transform-origin:center"><circle cx="11.0" cy="5.550000000000001" r="2.6" fill="#2fbf71" stroke="#9cf0c2" stroke-width="0.35"/><circle cx="11.0" cy="5.550000000000001" r="1.6" fill="#07080c"/></g>
+<g class="okh" style="transform-box:fill-box;transform-origin:center"><circle cx="11.0" cy="25.55" r="2.6" fill="#2fbf71" stroke="#9cf0c2" stroke-width="0.35"/><circle cx="11.0" cy="25.55" r="1.6" fill="#07080c"/></g>
+<g class="okh" style="transform-box:fill-box;transform-origin:center"><circle cx="133.0" cy="5.550000000000001" r="2.6" fill="#2fbf71" stroke="#9cf0c2" stroke-width="0.35"/><circle cx="133.0" cy="5.550000000000001" r="1.6" fill="#07080c"/></g>
+<g class="okh" style="transform-box:fill-box;transform-origin:center"><circle cx="133.0" cy="25.55" r="2.6" fill="#2fbf71" stroke="#9cf0c2" stroke-width="0.35"/><circle cx="133.0" cy="25.55" r="1.6" fill="#07080c"/></g>
+        <g class="badh" style="transform-box:fill-box;transform-origin:center"><circle cx="11.0" cy="4.280000000000001" r="2.6" fill="#ff3b3b" stroke="#ffb3b3" stroke-width="0.35"/><circle cx="11.0" cy="4.280000000000001" r="1.6" fill="#07080c"/></g>
+<g class="badh" style="transform-box:fill-box;transform-origin:center"><circle cx="11.0" cy="26.82" r="2.6" fill="#ff3b3b" stroke="#ffb3b3" stroke-width="0.35"/><circle cx="11.0" cy="26.82" r="1.6" fill="#07080c"/></g>
+<g class="badh" style="transform-box:fill-box;transform-origin:center"><circle cx="133.0" cy="4.280000000000001" r="2.6" fill="#ff3b3b" stroke="#ffb3b3" stroke-width="0.35"/><circle cx="133.0" cy="4.280000000000001" r="1.6" fill="#07080c"/></g>
+<g class="badh" style="transform-box:fill-box;transform-origin:center"><circle cx="133.0" cy="26.82" r="2.6" fill="#ff3b3b" stroke="#ffb3b3" stroke-width="0.35"/><circle cx="133.0" cy="26.82" r="1.6" fill="#07080c"/></g>
+        <g class="dbad">
+          <line class="dbad-ln" x1="142" y1="4.280000000000001" x2="142" y2="26.82" stroke="#ff4b4b" stroke-width="0.5"/>
+          <line x1="140.7" y1="4.280000000000001" x2="143.3" y2="4.280000000000001" stroke="#ff4b4b" stroke-width="0.5"/>
+          <line x1="140.7" y1="26.82" x2="143.3" y2="26.82" stroke="#ff4b4b" stroke-width="0.5"/>
+          <text class="dbad-tx" x="149" y="-1.6" text-anchor="end" font-size="3.4" font-weight="900" fill="#ff4b4b">V1 board: 22.5 mm</text>
+        </g>
+        <g class="dok">
+          <line class="dok-ln" x1="149" y1="5.550000000000001" x2="149" y2="25.55" stroke="#35d07f" stroke-width="0.5"/>
+          <line x1="147.7" y1="5.550000000000001" x2="150.3" y2="5.550000000000001" stroke="#35d07f" stroke-width="0.5"/>
+          <line x1="147.7" y1="25.55" x2="150.3" y2="25.55" stroke="#35d07f" stroke-width="0.5"/>
+          <text class="dok-tx" x="149" y="36.300000000000004" text-anchor="end" font-size="3.4" font-weight="900" fill="#35d07f">display module: 20 mm</text>
+        </g>
+        <text id="note" x="8" y="37.1" font-size="3" font-weight="600" fill="#cfd3dc">DotGlow V1 board, seen from the front. Four M3 holes.</text>
+      </svg>
+
+      <div class="dom" id="dom">ELECTROIOT.IN</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bgdots", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0);
+      tl.fromTo("#dom", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4);
+
+      tl.fromTo("#chip", { y: 30, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 0.3);
+      tl.fromTo("#ttl", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.fromTo("#hi", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.fromTo("#board", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 0.6);
+      tl.fromTo("#note", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
+      tl.fromTo(".okh", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.4)", stagger: 0.12 }, 1.4);
+      tl.fromTo(".badh", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.4)", stagger: 0.12 }, 2.3);
+      tl.to(".badh", { scale: 1.35, duration: 0.18, yoyo: true, repeat: 3, ease: "power1.inOut", stagger: 0.05 }, 3.0);
+      tl.fromTo(".dbad", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.0);
+      tl.fromTo(".dok", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.8);
+      
+      window.__timelines["mistake1"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
