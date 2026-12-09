@@ -151,6 +151,11 @@ fun GuideScreen(snackbar: SnackbarHostState, initialBoard: Int = 0, onFlash: () 
             Spacer(Modifier.height(6.dp))
             InfoRow("ESP32 / ESP32-S3", "DotGlow: app + WiFi")
             InfoRow("ESP8266", "Matrix Clock: WiFi + web page")
+            Spacer(Modifier.height(10.dp))
+            GuideImage(R.drawable.board_dotglow_v1, "The DotGlow V1 board")
+            Text("Or use the DotGlow V1 board: our own ESP32-S3 board that fits behind the display. Its files are on " +
+                "GitHub (ElectroIoT/DotGlow-ESP32, hardware/pcb). A corrected Rev2 is being prepared.",
+                color = Muted, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
         }
 
         Step(2, "Connect the display") {
