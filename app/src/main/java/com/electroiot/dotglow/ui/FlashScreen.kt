@@ -67,7 +67,10 @@ fun FlashScreen(vm: FlashViewModel, snackbar: SnackbarHostState, onBack: () -> U
         when (val s = state) {
             FlashState.Idle -> {
                 SectionCard("Which firmware") {
-                    InfoRow("ESP32 / ESP32-S3", "DotGlow ${catalog?.latestVersion ?: ""}".trim())
+                    GuideImage(R.drawable.board_dotglow_v1, "The DotGlow V1 board")
+                    Text("The DotGlow V1 board: our own ESP32-S3 board that fits behind the display. It uses the ESP32-S3 firmware.",
+                        color = Muted, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
+                    InfoRow("DotGlow V1 / ESP32 / ESP32-S3", "DotGlow ${catalog?.latestVersion ?: ""}".trim())
                     Text("Bluetooth + WiFi clock, set up with this app", color = Muted, fontSize = 13.sp)
                     Spacer(Modifier.height(8.dp))
                     InfoRow("ESP8266 / NodeMCU", "Matrix Clock ${catalog?.full("esp8266")?.version ?: ""}".trim())
