@@ -103,6 +103,8 @@ data class ClockConfig(private val o: JsonObject) {
     /** Alarm and timer sound names; empty = firmware without a speaker (older than 0.4.0). */
     val sounds: List<String> get() = names("sounds")
     val swSounds: List<String> get() = names("swSounds")
+    /** Stopwatch return times (firmware 0.4.2+); empty on older firmware. */
+    val swExits: List<String> get() = names("swExits")
     val hasSounds: Boolean get() = sounds.isNotEmpty()
     val alarms: List<Alarm>
         get() = (o["alarms"] as? JsonArray)?.map { e ->

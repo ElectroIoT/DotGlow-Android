@@ -95,10 +95,19 @@ fun StopwatchScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onGuide: ()
         cfg?.takeIf { it.hasSounds }?.let { c ->
             SectionCard("Sound") { StopwatchSoundList(vm, c.swSounds, c.int("swSound")) }
         }
+        cfg?.takeIf { it.swExits.isNotEmpty() }?.let { c ->
+            SectionCard("Back to the clock") {
+                Text("When the stopwatch has stopped, the clock comes back by itself after this time. The time is cleared then.",
+                    color = Muted, fontSize = 13.sp)
+                c.swExits.forEachIndexed { i, name ->
+                    OptionRow(name, c.int("swExit") == i, onSelect = { vm.set("swExit", i) })
+                }
+            }
+        }
         SectionCard("How it looks on the clock") { StopwatchLooks() }
         SectionCard("Button on the clock (optional)") {
             Text("Wire a push button to the clock and use the stopwatch without the phone: tap = start / pause, " +
-                "hold = reset, hold again = back to the clock.", fontSize = 14.sp)
+                "hold = reset, hold again = back to the clock. A stopped stopwatch also goes back by itself (setting above).", fontSize = 14.sp)
             Spacer(Modifier.height(8.dp))
             InfoRow("ESP32-S3", "GPIO4 to GND")
             InfoRow("ESP32 DevKit", "GPIO13 to GND")

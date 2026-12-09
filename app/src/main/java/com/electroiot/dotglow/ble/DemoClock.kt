@@ -42,10 +42,11 @@ class DemoClock : ClockLink {
         "msg" to JsonPrimitive("Happy coding!"), "msgEvery" to JsonPrimitive(0), "autoUpdate" to JsonPrimitive(1),
         "hasPassword" to JsonPrimitive(0), "ssid" to JsonPrimitive("Home WiFi"),
         "vol" to JsonPrimitive(6), "tmrSound" to JsonPrimitive(1), "swSound" to JsonPrimitive(1),
-        "snooze" to JsonPrimitive(5), "maxAlarms" to JsonPrimitive(6),
+        "snooze" to JsonPrimitive(5), "swExit" to JsonPrimitive(1), "maxAlarms" to JsonPrimitive(6),
         "sounds" to names("Beep", "Digital watch", "Door chime", "Bell", "Sunrise", "Marimba", "Birds", "Arcade",
             "Siren", "Soft pulse"),
         "swSounds" to names("Off", "Beep", "Click", "Arcade", "Whistle"),
+        "swExits" to names("10 s", "30 s", "1 min", "5 min", "30 min", "Never"),
     )
     // slot -> alarm fields, as the firmware keeps them
     private val alarms = sortedMapOf(

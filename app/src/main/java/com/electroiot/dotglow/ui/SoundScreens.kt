@@ -122,7 +122,7 @@ fun SoundPicker(title: String, sounds: List<String>, value: Int, onPlay: (Int) -
 }
 
 @Composable
-private fun OptionRow(name: String, selected: Boolean, onSelect: () -> Unit, onPlay: (() -> Unit)?) {
+internal fun OptionRow(name: String, selected: Boolean, onSelect: () -> Unit, onPlay: (() -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onSelect).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         RadioButton(selected = selected, onClick = onSelect)
         Text(name, Modifier.weight(1f).padding(start = 4.dp))

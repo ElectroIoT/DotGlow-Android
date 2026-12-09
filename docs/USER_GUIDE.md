@@ -87,6 +87,7 @@ The app shows all of this with pictures: **Setup guide** (first screen → *New 
 | Stopwatch button or BOOT while ringing | Tap = snooze the alarm, hold = stop; either ends a finished timer |
 | Stopwatch button, tap | Start / pause (from the clock: open the stopwatch) |
 | Stopwatch button, hold | Reset; at 0: back to the clock |
+| Stopwatch stopped | Back to the clock by itself after 30 s (Stopwatch page: 10 s to 30 min, or never; firmware 0.4.2+) |
 
 ## 8. Web page
 
