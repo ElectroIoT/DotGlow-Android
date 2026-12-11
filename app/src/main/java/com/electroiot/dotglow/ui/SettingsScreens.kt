@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.electroiot.dotglow.BtUpdate
+import com.electroiot.dotglow.flash.Changelog
 import com.electroiot.dotglow.ui.matrix.LedMatrix
 import com.electroiot.dotglow.ui.matrix.ScrollScene
 import com.electroiot.dotglow.ui.matrix.TextScene
@@ -341,6 +343,11 @@ fun UpdatesScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onBack: () ->
     SubPage("Updates", snackbar, onBack) {
         val c = cfg   // may be missing: updating must still work then
         val s = status
+        val context = LocalContext.current
+        val firmwareLog by vm.firmwareChangelog.collectAsStateWithLifecycle()
+        val appLog = remember { Changelog.app(context) }
+        val appVersion = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
+        LaunchedEffect(Unit) { vm.loadChangelog() }
         SectionCard("Firmware") {
             InfoRow("Installed", s?.let { "v${it.version}" } ?: "-")
             InfoRow("Latest on GitHub", s?.latest?.takeIf { it.isNotEmpty() }?.let { "v$it" } ?: "-", highlight = s?.newer == true)
@@ -352,12 +359,22 @@ fun UpdatesScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onBack: () ->
             }
             if (s?.mode != "clock") Text("Updates need the clock to be on WiFi.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
         }
+        if (s?.newer == true) {
+            val news = Changelog.between(firmwareLog, s.version, s.latest)
+            if (news.isNotEmpty()) SectionCard("What's new in v${s.latest}") { ChangeEntriesOpen(news) }
+        }
         if (c != null) {
             SectionCard("Automatic") {
                 SwitchRow("Automatic updates", c.flag("autoUpdate"), "Installs new versions at night and after power-on") { vm.set("autoUpdate", it) }
             }
         }
         BluetoothUpdateCard(vm, s?.version.orEmpty())
+        SectionCard("Firmware changelog") {
+            ChangelogList(firmwareLog, installed = s?.version.orEmpty(), empty = "The firmware changelog could not be loaded.")
+        }
+        SectionCard("App changelog") {
+            ChangelogList(appLog, installed = appVersion, empty = "No changelog in this build.")
+        }
     }
     Confirm("Install the update?", if (confirm) "The clock downloads the new firmware and restarts. It takes about a minute." else null,
         "Install", onConfirm = vm::installUpdate, onDismiss = { confirm = false })

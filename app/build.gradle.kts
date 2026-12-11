@@ -65,6 +65,15 @@ android {
     }
 }
 
+// The app's own CHANGELOG.md is shown on the Updates page: copy it into the assets at build time.
+val copyChangelog by tasks.registering(Copy::class) {
+    from(rootProject.file("CHANGELOG.md"))
+    rename { "changelog-app.md" }
+    into(layout.buildDirectory.dir("generated/changelog"))
+}
+android.sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/changelog"))
+tasks.named("preBuild") { dependsOn(copyChangelog) }
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

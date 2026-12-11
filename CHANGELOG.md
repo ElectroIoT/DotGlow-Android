@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Updates page: **What's new** for a new clock firmware, the **firmware changelog** and the **app changelog**.
+
 ## 1.1.1 (versionCode 8), 2026-12-09
 
 ### Added

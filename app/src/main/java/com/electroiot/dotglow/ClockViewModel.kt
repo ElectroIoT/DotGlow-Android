@@ -11,6 +11,8 @@ import com.electroiot.dotglow.ble.ConnState
 import com.electroiot.dotglow.ble.FoundClock
 import com.electroiot.dotglow.ble.RpcException
 import com.electroiot.dotglow.ble.RpcResult
+import com.electroiot.dotglow.flash.ChangeEntry
+import com.electroiot.dotglow.flash.Changelog
 import com.electroiot.dotglow.flash.FirmwareCatalog
 import android.net.Uri
 import kotlinx.coroutines.Dispatchers
@@ -439,6 +441,14 @@ class ClockViewModel(app: Application) : AndroidViewModel(app) {
 
     fun loadCatalog() {
         viewModelScope.launch { runCatching { FirmwareCatalog.load() }.onSuccess { _catalog.value = it } }
+    }
+
+    private val _firmwareChangelog = MutableStateFlow<List<ChangeEntry>>(emptyList())
+    /** What changed in each clock firmware version (GitHub, with a copy inside the app as the fallback). */
+    val firmwareChangelog: StateFlow<List<ChangeEntry>> = _firmwareChangelog.asStateFlow()
+
+    fun loadChangelog() {
+        viewModelScope.launch { _firmwareChangelog.value = Changelog.firmware(getApplication()) }
     }
 
     /** Sends new firmware to the clock: the latest release, or [file] picked on the phone. */

@@ -1,7 +1,9 @@
 # Releasing the DotGlow app
 
 1. Bump `versionCode` (+1) and `versionName` in `app/build.gradle.kts`. Add the version to `CHANGELOG.md`.
-2. Make sure the firmware catalog (`https://manoranjan.dev/dotglow/firmware.json`) lists the firmware this app
+2. Copy the firmware changelog into the app: `python tools/sync_firmware_changelog.py` (the Updates page uses it when GitHub
+   cannot be reached). The app's own `CHANGELOG.md` is bundled by the build.
+3. Make sure the firmware catalog (`https://manoranjan.dev/dotglow/firmware.json`) lists the firmware this app
    expects (see DotGlow-ESP32 `docs/RELEASE.md`).
 3. Signed bundle: `./gradlew bundleRelease`. The key is `keystore/release.keystore` + `keystore.properties`
    (both gitignored, alias `dotglow`, created 2026-10-03); backup, passwords and restore steps in
