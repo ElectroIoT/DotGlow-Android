@@ -5,10 +5,10 @@
    cannot be reached). The app's own `CHANGELOG.md` is bundled by the build.
 3. Make sure the firmware catalog (`https://manoranjan.dev/dotglow/firmware.json`) lists the firmware this app
    expects (see DotGlow-ESP32 `docs/RELEASE.md`).
-3. Signed bundle: `./gradlew bundleRelease`. The key is `keystore/release.keystore` + `keystore.properties`
+4. Signed bundle: `./gradlew bundleRelease`. The key is `keystore/release.keystore` + `keystore.properties`
    (both gitignored, alias `dotglow`, created 2026-10-03); backup, passwords and restore steps in
    `D:\My Project\Dropbox\Android\DotGlow\` (README.txt, KEY_DETAILS.txt).
-4. Smoke test the release build: demo clock, a real clock (pair, WiFi, a setting, Bluetooth update),
+5. Smoke test the release build: demo clock, a real clock (pair, WiFi, a setting, Bluetooth update),
    Install firmware on a spare board.
 
 ## Play Store checklist
