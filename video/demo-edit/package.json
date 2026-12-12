@@ -1,0 +1,1 @@
+{"name":"pcb-story","private":true,"type":"module","scripts":{"cards":"python scripts/make_cards.py","check":"npx --yes hyperframes@0.8.140 check","render":"python scripts/render_all.py"}}

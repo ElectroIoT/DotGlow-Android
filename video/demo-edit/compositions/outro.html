@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1920px;height:1080px;overflow:hidden;background:#07080c}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#07080c;color:#fff;font-family:Inter,system-ui,sans-serif;text-align:center}
+#bg{position:absolute;inset:0;background:radial-gradient(rgba(255,59,59,.14) 2px,transparent 2.4px) 0 0/34px 34px}
+.d{position:absolute;width:30px;height:30px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 18px 4px rgba(255,59,59,.7)}
+.a{position:absolute;left:0;width:1920px}
+.chip{display:inline-block;border:2px solid #ff3b3b;border-radius:999px;padding:12px 34px;font-size:34px;font-weight:700;margin:0 8px}
+</style></head><body>
+<div id="root" data-composition-id="outro" data-start="0" data-duration="8" data-width="1920" data-height="1080"><div id="bg"></div><div class="a" id="t" style="top:390px;font-size:72px;font-weight:900">Build your own</div><div class="a" id="g" style="top:520px;font-size:46px;font-weight:700;color:#ffe08a">github.com/ElectroIoT/DotGlow-ESP32</div><div class="a" id="p" style="top:610px;font-size:42px">App: <b>DotGlow</b> on Google Play</div><div class="a" id="n" style="top:700px;font-size:30px;color:#9aa0ad">Designed in EasyEDA &#183; 3D-printed case is experimental</div><div class="a" id="u" style="top:840px;font-size:54px;font-weight:900;color:#ff4b4b">SUBSCRIBE &#183; ElectroIoT.in</div></div>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});const Y0=80;
+const F={D:"11110 10001 10001 10001 10001 10001 11110",O:"01110 10001 10001 10001 10001 10001 01110",T:"11111 00100 00100 00100 00100 00100 00100",
+G:"01110 10001 10000 10111 10001 10001 01110",L:"10000 10000 10000 10000 10000 10000 11111",W:"10001 10001 10001 10101 10101 11011 10001"};
+const word="DOTGLOW",P=38,x0=(1920-(word.length*6-1)*P)/2,root=document.getElementById("root");
+[...word].forEach((c,i)=>F[c].split(" ").forEach((r,y)=>[...r].forEach((b,x)=>{if(b==="1"){const e=document.createElement("div");e.className="d";
+e.style.left=(x0+(i*6+x)*P)+"px";e.style.top=(Y0+y*P)+"px";root.appendChild(e);tl.fromTo(e,{opacity:0,scale:0},{opacity:1,scale:1,duration:.3,ease:"back.out(3)"},.2+(i*6+x)*.028+y*.012);}})));
+["#t","#g","#p","#n","#u"].forEach((s,i)=>tl.fromTo(s,{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"power3.out"},1+i*.35));tl.to("#root",{duration:.1},7.9);window.__timelines["outro"]=tl;</script></body></html>
