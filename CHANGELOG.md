@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 (versionCode 9), 2026-12-12
 - Updates page: **What's new** for a new clock firmware, the **firmware changelog** and the **app changelog**.
+- Updates over Bluetooth: no longer offers to install older firmware when the clock is newer than the app's list.
 
 ## 1.1.1 (versionCode 8), 2026-12-09
 

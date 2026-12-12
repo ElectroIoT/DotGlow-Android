@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.7 (2026-12-11)
+- Update check: while it retries after a failed try it now shows "Checking GitHub (try n)" instead of the old error.
+  If a check needed retries but worked, the result tells how many tries and what the network said on the first failure.
+
+## 0.4.6 (2026-12-11)
+- Update check and install: more tries (5 and 4). When it still fails, the message adds what the network says (name
+  found or not, plain TCP connection ok or failed, WiFi strength), to find out why it sometimes fails.
+
+## 0.4.5 (2026-12-11)
+- Fix: "Could not reach GitHub (connection refused)" when checking for updates. The check now reads the newest version
+  from one short connection to github.com (it used to need two more connections for version.txt), and tries up to
+  three times; installing also tries up to three times.
+
+## 0.4.4 (2026-12-11)
+- A failed update check now says why (certificate, memory...) and how much memory was free, instead of only
+  "connection refused".
+- Also an update test release: nothing else changes on the clock.
+
 ## 0.4.3 (2026-12-10)
 - Update test release: no change in what the clock does. It lets you check that a clock on 0.4.2 finds and installs
   the update by itself, and that the app shows the new version.
