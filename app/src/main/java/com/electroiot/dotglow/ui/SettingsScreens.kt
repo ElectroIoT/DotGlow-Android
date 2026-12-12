@@ -347,7 +347,7 @@ fun UpdatesScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onBack: () ->
         val firmwareLog by vm.firmwareChangelog.collectAsStateWithLifecycle()
         val appLog = remember { Changelog.app(context) }
         val appVersion = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
-        LaunchedEffect(Unit) { vm.loadChangelog() }
+        LaunchedEffect(s?.latest) { vm.loadChangelog() }   // again when the check finds a new version
         SectionCard("Firmware") {
             InfoRow("Installed", s?.let { "v${it.version}" } ?: "-")
             InfoRow("Latest on GitHub", s?.latest?.takeIf { it.isNotEmpty() }?.let { "v$it" } ?: "-", highlight = s?.newer == true)
@@ -361,7 +361,11 @@ fun UpdatesScreen(vm: ClockViewModel, snackbar: SnackbarHostState, onBack: () ->
         }
         if (s?.newer == true) {
             val news = Changelog.between(firmwareLog, s.version, s.latest)
-            if (news.isNotEmpty()) SectionCard("What's new in v${s.latest}") { ChangeEntriesOpen(news) }
+            SectionCard("What's new in v${s.latest}") {
+                if (news.isNotEmpty()) ChangeEntriesOpen(news)
+                else Text("The release notes could not be loaded. They are at github.com/ElectroIoT/DotGlow-ESP32/releases/tag/v${s.latest}",
+                    color = Muted, fontSize = 14.sp)
+            }
         }
         if (c != null) {
             SectionCard("Automatic") {
@@ -492,7 +496,11 @@ private fun BluetoothUpdateCard(vm: ClockViewModel, installed: String) {
         }
         val latest = catalog?.latestVersion.orEmpty()
         val newer = latest.isNotEmpty() && installed.isNotEmpty() && versionNewer(latest, installed)
+        // the clock already runs something newer than this list: installing from it would be a downgrade
+        val older = latest.isNotEmpty() && installed.isNotEmpty() && versionNewer(installed, latest)
         InfoRow("Latest for this app", if (latest.isEmpty()) "-" else "v$latest", highlight = newer)
+        if (older) Text("Your clock (v$installed) is newer than this list, so there is nothing to install here. " +
+            "Use \"From a file\" only for a file you trust.", color = Muted, fontSize = 13.sp)
         Text("No WiFi needed: the phone downloads the firmware and sends it to the clock (about a minute).",
             color = Muted, fontSize = 13.sp)
         Spacer(Modifier.height(10.dp))
@@ -511,7 +519,7 @@ private fun BluetoothUpdateCard(vm: ClockViewModel, installed: String) {
             else -> {
                 (u as? BtUpdate.Failed)?.let { Text(it.message, color = MaterialTheme.colorScheme.error, fontSize = 14.sp) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (latest.isNotEmpty()) {
+                    if (latest.isNotEmpty() && !older) {
                         if (newer) Button(onClick = { confirm = true }) { Text("Install v$latest") }
                         else OutlinedButton(onClick = { confirm = true }) { Text("Reinstall v$latest") }
                     }
